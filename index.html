@@ -95,10 +95,14 @@ input,select,textarea{border:0;border-bottom:1px solid currentColor;border-radiu
 #zin{max-width:1100px;width:100%;margin:18px auto 0;font-size:17px;min-height:2.8em;line-height:1.4}
 
 #merken{--bg:var(--lucht);--ik:var(--navy)}
-#ml{display:flex;flex-wrap:wrap;gap:.04em .44em;margin-top:clamp(24px,4dvh,48px);font-size:clamp(31px,min(5.1vw,8.6dvh),86px);font-weight:500;font-stretch:108%;letter-spacing:-.04em;line-height:1.14}
-#ml button{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;cursor:pointer;transition:opacity .3s}
-@media(hover:hover){#ml:hover button{opacity:.35}#ml button:hover{opacity:1}}
-#merken .s{margin-top:24px;font-size:17px;max-width:64ch}
+.rek{position:absolute;container-type:inline-size;background:url(f/rek_d.webp) 0 0/100% 100%;aspect-ratio:2}
+.rek button{position:absolute;transform-origin:var(--bx) 60%;border:0;padding:0;background:none;color:var(--navy);font-size:1.62cqw;line-height:1.05;font-weight:620;font-stretch:104%;letter-spacing:-.02em;cursor:pointer;display:grid;place-items:center;transition:transform .55s cubic-bezier(.2,1.3,.35,1),filter .4s;touch-action:manipulation}
+.rek button::before{content:"";position:absolute;inset:0;background:url(f/rek_d.webp) var(--bx) var(--by)/var(--bw) var(--bh);border-radius:3px;opacity:0;box-shadow:0 1.2cqw 2.4cqw rgb(3 28 46/.42);transition:opacity .25s}
+.rek span{position:relative;padding:12% 5% 0;text-align:center;text-wrap:balance}
+@media(hover:hover){.rek button:hover{transform:scale(1.13);z-index:2}.rek button:hover::before{opacity:1}}
+.rek button.uit{transform:scale(1.42)!important;z-index:3}.rek button.uit::before{opacity:1}
+.js .dia.in .rek span{animation:verschijn .6s calc(.25s + var(--i)*45ms) both}@keyframes verschijn{from{opacity:0;translate:0 8px}}
+#merken .vol{align-content:space-between;height:100%}#merken .s{margin-top:24px;font-size:17px;max-width:64ch}
 
 #over{--bg:#fff;--ik:var(--navy)}
 .twee{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,6vw,110px);align-items:start}
@@ -111,7 +115,7 @@ input,select,textarea{border:0;border-bottom:1px solid currentColor;border-radiu
 #service h2{max-width:9em}
 .drie{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3.6vw,64px);margin-top:clamp(28px,9dvh,96px)}
 
-#doos{--bg:var(--rood);--ik:#fff}#bol{--bg:var(--lucht);--ik:var(--navy)}
+#doos{--bg:var(--rood);--ik:#fff}#laden{--bg:#ffcf0a;--ik:var(--navy);--gl:.5}#laden .film{width:min(96vw,100dvh);aspect-ratio:4/3;left:50%;bottom:0;translate:-50%}#bol{--bg:var(--lucht);--ik:var(--navy)}
 .groot{position:absolute;inset:clamp(86px,11.5dvh,126px) 0 auto;font-size:min(12vw,21dvh);text-align:center;letter-spacing:-.05em;line-height:.88}
 #doos .film{width:min(96vw,92dvh);aspect-ratio:1500/1400;left:50%;bottom:-6dvh;translate:-50%}
 #doos canvas{transform-origin:0 0}
@@ -162,7 +166,7 @@ body{font-size:17.5px}header{height:68px}header nav a:not(.kn){display:none}.log
 .lijst,.stap{gap:clamp(16px,3.2dvh,34px)}.lijst p,.stap p,.drie p{max-width:44ch}.lijst h3,.stap h3,.drie h3{margin-bottom:4px}
 .best{grid-template-columns:1fr 1fr;gap:12px}.best .kn{grid-column:1/3}.best input,.best select{font-size:18px;height:44px}#zin{margin-top:12px;font-size:17px;line-height:1.4}
 .rij{margin-block:clamp(14px,3dvh,34px) clamp(12px,2.4dvh,26px)}
-#ml{font-size:clamp(24px,min(8vw,4.7dvh),60px);margin-top:clamp(18px,3.4dvh,40px)}
+.rek{aspect-ratio:1200/1360}.rek,.rek button::before{background-image:url(f/rek_m.webp)}.rek button{font-size:4.1cqw}.rek button.lang{font-size:3.4cqw}.rek button.lang span{padding-top:9%}
 summary{padding:15px 18px;font-size:18px}details p{padding:0 18px 17px}details{border-radius:18px;margin-bottom:8px}
 .groot{font-size:17.4vw;top:98px}#bol .groot{font-size:14.9vw}
 #doos .film{width:118vw;bottom:19dvh}#bol .film{width:min(150vw,82dvh);bottom:17dvh}
@@ -209,8 +213,8 @@ summary{padding:15px 18px;font-size:18px}details p{padding:0 18px 17px}details{b
 </section>
 
 <section class="dia" id="merken" data-kop="#052941" aria-label="Merken"><div class="vol g">
-<h2 class="op">Jouw merk zit erbij.</h2><ul id="ml" class="op" style="--d:1"></ul>
-<p class="s op" style="--d:2">Klik op je merk om toner te kiezen. Merknamen zijn eigendom van hun fabrikanten.</p></div>
+<h2 class="op">Jouw merk zit erbij.</h2><div class="rek op" id="ml" style="--d:1" role="group" aria-label="Kies je merk"></div>
+<p class="s op" style="--d:2">Tik op een doos om toner te kiezen. Merknamen zijn eigendom van hun fabrikanten.</p></div>
 </section>
 
 <section class="dia" id="over" data-kop="#052941" aria-label="Over ons"><div class="vol g"><div class="twee">
@@ -226,6 +230,10 @@ summary{padding:15px 18px;font-size:18px}details p{padding:0 18px 17px}details{b
 <section class="dia" id="doos" data-kop="#fff" aria-label="Ingepakt">
 <h2 class="groot op">Ingepakt.</h2><div class="film op" data-film="box" style="--d:1"><canvas role="img" aria-label="Een cartridge zakt in een verzenddoos die dichtgaat"></canvas></div>
 <div class="zij g op" style="--d:3"><p class="t">Veel merken en producten liggen op voorraad, klaar om te versturen.</p><a class="kn" href="#kleur">Stel je bestelling samen</a></div></section>
+
+<section class="dia" id="laden" data-kop="#052941" aria-label="Ingeladen">
+<h2 class="groot op">Ingeladen.</h2><div class="film op" data-film="laden" style="--d:1"><canvas role="img" aria-label="Dozen schuiven in een vrachtwagen van WTLogix, de deuren gaan dicht en hij rijdt weg"></canvas></div>
+<div class="zij g op" style="--d:3"><p class="t">Laat weten waar het heen moet. Wij regelen het vervoer.</p></div></section>
 
 <section class="dia" id="bol" data-kop="#052941" aria-label="Onderweg">
 <h2 class="groot op">Onderweg.</h2><div class="film op" data-film="globe" style="--d:1"><canvas role="img" aria-label="Een wereldbol met vrachtwagens van WTLogix die over de routes rijden"></canvas><canvas id="wagens"></canvas><img class="dA" src="f/doosA.webp" alt=""><img class="dB" src="f/doosB.webp" alt=""></div>
@@ -334,7 +342,7 @@ function top_(u,ri=1){topU=u;const g=st(.07,.3,u),m=st(.3,.72,u);
 
 /* plaatsing: elk 3D-beeld krijgt de vrije ruimte naast of tussen de tekst, zodat er nooit iets over tekst valt.
    VAK = het deel van het beeld waar iets te zien is (over alle beelden van de animatie): links, boven, rechts, onder */
-const VAK={hero:[.055,.12,.945,.88],explode:[.165,.225,.83,.805],doos:[.24,.44,.775,.83],box:[.177,.1,.826,.84],globe:[.18,.155,.83,.9],globe_s:[.17,.04,.83,.91],printer:[.2,.12,.815,.82]},AR={hero:4/3,explode:4/3,box:15/14,doos:15/14,globe:4/3,globe_s:4/3,printer:16/13};
+const VAK={rek_d:[.009,.162,.99,.832],rek_m:[.02,.012,.979,.981],laden:[.075,.223,.86,.917],hero:[.055,.12,.945,.88],explode:[.165,.225,.83,.805],doos:[.24,.44,.775,.83],box:[.177,.1,.826,.84],globe:[.18,.155,.83,.9],globe_s:[.17,.04,.83,.91],printer:[.2,.12,.815,.82]},AR={rek_d:2,rek_m:1200/1360,laden:4/3,hero:4/3,explode:4/3,box:15/14,doos:15/14,globe:4/3,globe_s:4/3,printer:16/13};
 function past(n,vakken){const[a,b,c,d]=VAK[n],r=AR[n];let best;for(const[x0,y0,x1,y1]of vakken){const w=Math.min((x1-x0)/(c-a),(y1-y0)/(d-b)*r);if(w>0&&(!best||w>best.w*1.06))best={w,x:(x0+x1)/2-w*(a+c)/2,y:(y0+y1)/2-w/r*(b+d)/2}}return best||{w:1,x:0,y:0}}
 const zet=(e,p)=>{e.style.cssText+=`;left:${p.x}px;top:${p.y}px;width:${p.w}px;right:auto;bottom:auto;translate:none`};
 let P0={x:0,y:0,w:1},P1=P0;
@@ -343,13 +351,14 @@ function plaats(d){const B=innerWidth,A=$('#'+d.id).clientHeight,s=smal(),q=x=>{
   if(d.id==='top'){const h=q('h1'),p=q('.start'),k=q('.kop2 h2'),t=q('.kop2 p');P0=past('hero',[[s?0:60,h.b+m,s?B:B-60,p.t-m]]);
     P1=past('explode',s?[[6,k.b+m+46,B-6,t.t-m-46]]:[[Math.max(k.r,t.r)+m,top+50,B-70,A-m-54]]);zet(obj,P0);
     pl.forEach(e=>{const[x,y]=e.dataset.p.split(',');e.style.left=P1.x+P1.w*x+'px';e.style.top=P1.y+P1.w*.75*y+'px'})}
-  else if(d.id==='doos'||d.id==='bol'){const g=q('.groot'),z=q('.zij p'),k=$('.zij .kn',d)?q('.zij .kn'):z,l=Math.min(z.l,k.l),r=Math.max(z.r,k.r),y=g.b+m,mid=l>B/2?B-l:r;
-    const V=[[mid+m,y,B-mid-m,A-m],[s?6:60,y,B-(s?6:64),z.t-m]],a=past(d.id==='doos'?'box':s?'globe_s':'globe',V);zet($('.film',d),a);
+  else if(d.id==='doos'||d.id==='bol'||d.id==='laden'){const g=q('.groot'),z=q('.zij p'),k=$('.zij .kn',d)?q('.zij .kn'):z,l=Math.min(z.l,k.l),r=Math.max(z.r,k.r),y=g.b+m,mid=l>B/2?B-l:r;
+    const V=[[mid+m,y,B-mid-m,A-m],[s?6:60,y,B-(s?6:64),z.t-m]],a=past(d.id==='doos'?'box':d.id==='laden'?'laden':s?'globe_s':'globe',V);zet($('.film',d),a);
     if(d.id==='doos'){const c=past('doos',V.map(v=>[v[0],v[1]+20,v[2],v[3]-20])),w=Math.min(c.w,a.w*1.5),f=w/c.w,cx=(.24+.775)/2,cy=(.44+.83)/2*14/15;films.box.P=[(c.x+c.w*cx-w*cx-a.x),(c.y+c.w*cy-w*cy-a.y),w/a.w];doosZet()}}
+  else if(d.id==='merken'){rek_();const h=q('h2'),t=q('.s'),v=s?'rek_m':'rek_d',a=past(v,[[s?8:60,h.b+m,B-(s?8:66),t.t-m]]);zet($('.rek',d),a);$('.rek',d).style.height=a.w/AR[v]+'px'}
   else if(d.id==='contact'){const h=q('h2'),l=q('dl'),k=q('.rijtje'),t=q('small');zet($('.film',d),past('printer',s?[[10,h.b+m,B-10,l.t-m]]:[[Math.max(h.r,l.r,k.r,t.r)+m*1.5,top,B-64,A-m]]))}}
 
 /* haltes: opening telt voor twee */
-const H=[['top',0],['top',1],...dias.slice(1).map(d=>[d.id,0])],TIJD={box:2700,globe:1900,printer:1900};
+const H=[['top',0],['top',1],...dias.slice(1).map(d=>[d.id,0])],TIJD={box:2700,laden:3900,globe:1900,printer:1900};
 $('.stip').innerHTML=H.map(([id,s])=>`<a href="#${id}" data-h="${H.findIndex(h=>h[0]===id&&h[1]===s)}" aria-label="${s?'Onderdelen':$('#'+id).ariaLabel||$('#'+id).getAttribute('aria-label')}"></a>`).join('');
 let nu=0,bezig=false,slot=0,topId=0,straks=null;
 const bg=d=>getComputedStyle(d).getPropertyValue('--bg').trim();
@@ -405,13 +414,15 @@ if(!rust&&matchMedia('(hover:hover)').matches){const F=$$('.film:not([data-film=
 addEventListener('resize',()=>{meet($('#'+H[nu][0]));if(H[nu][0]==='top'&&!bezig){const r=obj.getBoundingClientRect();heldInkt.zet('#052941',r.left+r.width/2,r.top+r.height/2);top_(topU)}});
 $('#faq').addEventListener('toggle',()=>meet($('#faq')),true);document.fonts.ready.then(()=>{meet($('#'+H[nu][0]));if(H[nu][0]==='top'&&!bezig)top_(topU)});
 /* volgende film alvast ophalen, een voor een */
-let rij_=['explode','box','globe','printer'];async function volgende(){if(volgende.b)return;volgende.b=1;for(const n of rij_){await films[n].laad();if(n==='globe')await W.laad()}volgende.b=0}
+let rij_=['explode','box','laden','globe','printer'];async function volgende(){if(volgende.b)return;volgende.b=1;for(const n of rij_){await films[n].laad();if(n==='globe')await W.laad()}volgende.b=0}
 
 /* toner kiezen */
 const K={C:['Cyaan','#0aa4e0','#031c2e'],M:['Magenta','#c80067','#fff'],Y:['Geel','#ffcf0a','#052941'],K:['Zwart','#16191d','#fff']},aan=new Set,sec=$('#kleur');
 $('#rij').innerHTML=Object.entries(K).map(([k,v])=>`<button type="button" id="k${k}" data-k="${k}" aria-pressed="false"><img src="f/c-${k}.webp" alt=""><span><i></i>${v[0]}</span></button>`).join('');
 const merken=['HP','Canon','Brother','Epson','Kyocera','Samsung','Xerox','Ricoh','Lexmark','Konica Minolta','Toshiba','Sharp','OKI','Dell','IBM','Printronix','Panasonic','Philips','Fujitsu','Siemens'];
-$('#ml').innerHTML=merken.map(m=>`<li><button type="button">${m}</button></li>`).join('');$('#merk').innerHTML+=merken.map(m=>`<option>${m}</option>`).join('');
+const REK={d:[[0.0275,0.2331,0.1235,0.1494],[0.1649,0.2355,0.1232,0.147],[0.3016,0.2373,0.1232,0.1453],[0.4384,0.2336,0.1232,0.1489],[0.5754,0.2301,0.1232,0.1524],[0.7121,0.2361,0.1229,0.1464],[0.8488,0.2351,0.1228,0.1474],[0.0285,0.44,0.1232,0.1491],[0.1644,0.4382,0.1234,0.1513],[0.3017,0.4397,0.1232,0.1496],[0.4384,0.4412,0.1232,0.1483],[0.5752,0.4383,0.1229,0.1509],[0.712,0.438,0.1228,0.1512],[0.8488,0.4384,0.1228,0.1508],[0.0279,0.6498,0.1234,0.1463],[0.1647,0.6504,0.1233,0.1458],[0.3021,0.6444,0.1229,0.1509],[0.4385,0.6496,0.1229,0.146],[0.5753,0.6503,0.123,0.1459],[0.7116,0.6443,0.1226,0.151],[0.8488,0.6457,0.1228,0.1504]],m:[[0.0536,0.0598,0.2772,0.0974],[0.3617,0.064,0.2766,0.0935],[0.669,0.0634,0.2763,0.0942],[0.0548,0.196,0.2764,0.0938],[0.3618,0.197,0.2764,0.0927],[0.669,0.1946,0.2764,0.095],[0.0548,0.3251,0.2764,0.0966],[0.3618,0.3253,0.2763,0.0963],[0.669,0.3265,0.2762,0.0952],[0.055,0.4581,0.2763,0.0954],[0.3617,0.4591,0.2765,0.0946],[0.6688,0.4572,0.2759,0.0962],[0.0548,0.5895,0.2764,0.0959],[0.3621,0.59,0.2757,0.095],[0.6689,0.5892,0.2762,0.0963],[0.0557,0.7235,0.2759,0.093],[0.3619,0.7242,0.2761,0.0929],[0.6684,0.72,0.2753,0.0962],[0.0553,0.8555,0.2761,0.0931],[0.362,0.8559,0.276,0.0927],[0.6683,0.8514,0.2751,0.096]]};$('#ml').innerHTML=[...merken,'Ander merk?'].map(m=>`<button type="button"${m.length>12?' class="lang"':''}><span>${m}</span></button>`).join('');
+function rek_(){const v=smal()?'m':'d',e=$('#ml');if(e.dataset.v===v)return;e.dataset.v=v;[...e.children].forEach((b,i)=>{const[x,y,w,h]=REK[v][i];b.style.cssText=`left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%;--bx:${x/(1-w)*100}%;--by:${y/(1-h)*100}%;--bw:${100/w}%;--bh:${100/h}%;--i:${i%7+(i/7|0)}`})}rek_();
+$('#merk').innerHTML+=merken.map(m=>`<option>${m}</option>`).join('');
 function zin(){const c=[...aan].map(k=>K[k][0].toLowerCase()),l=c.length>1?c.slice(0,-1).join(', ')+' en '+c.at(-1):c[0],m=[$('#merk').value,$('#model').value.trim()].filter(Boolean).join(' ');
   const t=`Hallo WTLogix, ik zoek ${l?l+' toner':'toner'}${m?' voor een '+m:''}. Wat is de prijs?`;
   $('#zin').textContent=c.length||m?'Je bericht: "'+t+'"':'Kies een of meer kleuren. Je bericht aan ons schrijft zichzelf.';$('#stuur').href=WA+'?text='+encodeURIComponent(t)}
@@ -422,7 +433,7 @@ async function vloei(kleur,ink,op,b){const c=++vlek,r=$('img',b).getBoundingClie
   sec.style.setProperty('--bg',kleur);sec.style.setProperty('--ik',ink);sec.dataset.kop=ink;sec.classList.toggle('zw',kleur==='#16191d');op?sec.dataset.op=1:delete sec.dataset.op;kleurInkt.teken(0);if(H[nu][0]==='kleur'&&!bezig)kopVan(nu)}
 $('#rij').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,n=!aan.has(k);n?aan.add(k):aan.delete(k);b.setAttribute('aria-pressed',n);const l=[...aan].at(-1);l?vloei(K[l][1],K[l][2],l==='M',$('#k'+l)):vloei('#f5f6f4','#052941',0,b);zin()};
 $('#best').oninput=zin;$('#best').onsubmit=e=>e.preventDefault();
-$('#ml').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#merk').value=b.textContent;zin();naar('kleur')};
+$('#ml').onclick=async e=>{const b=e.target.closest('button');if(!b||bezig||$('.uit',$('#ml')))return;const m=b.textContent,o=m==='Ander merk?';b.classList.add('uit');if(!o){$('#merk').value=m;zin()}await wacht(rust?0:560);naar(o?'offerte':'kleur');setTimeout(()=>b.classList.remove('uit'),900)};
 /* offerte: zolang VERZEND leeg is, opent de aanvraag in WhatsApp en wordt er niets verstuurd of bewaard */
 const VERZEND='',aanv=$('#aan'),stand=$('#stand');
 aanv.onsubmit=async e=>{e.preventDefault();const v=[...aanv.elements].filter(x=>x.name),kop=x=>x.parentNode.firstChild.data,mis=v.filter(x=>x.required&&!x.value.trim());v.forEach(x=>x.setAttribute('aria-invalid',mis.includes(x)));

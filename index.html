@@ -178,6 +178,7 @@ summary{padding:15px 18px;font-size:18px}details p{padding:0 18px 17px}details{b
 @media(max-width:820px) and (max-height:680px){.vol{padding-block:74px 16px}#top h1{top:74px}h2{font-size:clamp(33px,min(9.4vw,6.4dvh),44px)}p.t,.lijst p,.stap p,.drie p,details p{font-size:17px;line-height:1.36}.rij img{max-height:18.5dvh}h3{font-size:20px}.lijst,.stap,.drie{gap:11px}summary{padding:11px 16px;font-size:17px}details p{padding:0 16px 13px}details{margin-bottom:6px}#zin{font-size:16px;margin-top:9px}.groot{top:78px}.zij,.zij.r{bottom:20px;gap:12px}.kop2{top:76px;bottom:20px}}
 @media(max-width:820px) and (max-height:600px){#faq p.t,#offerte p.t{display:none}.kn{min-height:46px}.best input,.best select{height:38px}.rij img{max-height:17dvh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.logo svg{overflow:visible}.logo svg path:not(:nth-last-child(-n+2)){fill:color-mix(in srgb,#6d0710,#ff4a50 calc(var(--l,0)*70%))}header.op .logo svg path:not(:nth-last-child(-n+2)){fill:color-mix(in srgb,#f0a3a7,#fff calc(var(--l,0)*45%))}
 </style>
 </head>
 <body>
@@ -353,7 +354,13 @@ $('.stip').innerHTML=H.map(([id,s])=>`<a href="#${id}" data-h="${H.findIndex(h=>
 let nu=0,bezig=false,slot=0,topId=0,straks=null;
 const bg=d=>getComputedStyle(d).getPropertyValue('--bg').trim();
 const kleurKop=(k,op)=>{kop.style.color=$('.stip').style.color=k;kop.classList.toggle('op',!!op)};
-const kruis=$('.logo svg');function draaiX(){if(!rust)kruis.animate([{transform:'rotate(0)'},{transform:'rotate(180deg)'}],{duration:1100,easing:'cubic-bezier(.3,0,.1,1)'})}
+/* de X in het logo: een letter met dikte die om zijn staande as draait, als een munt */
+const kruis=$('.logo svg'),XV=[[1,0],[29,0],[39.4,15.6],[50,0],[77,0],[52.7,35.6],[77,72],[49,72],[38.6,56.4],[28,72],[1,72],[25.2,36.4]],XZ=XV.map(()=>kruis.insertBefore(document.createElementNS('http://www.w3.org/2000/svg','path'),kruis.firstChild));let xId=0;
+function tekenX(h){const c=Math.cos(h),n=Math.sin(h),D=11,pt=([x,y],z)=>`${(39+(x-39)*c+z*n).toFixed(2)} ${y}`,vl=(v,z)=>'M'+v.map(q=>pt(q,z)).join('L')+'Z',z=c<0?-D:D,P=[...kruis.querySelectorAll('path')].slice(-2);
+  const Z=h?XV.map((p,i)=>{const q=XV[(i+1)%12],l=Math.hypot(q[0]-p[0],q[1]-p[1]),nx=(q[1]-p[1])/l;return{p,q,v:-nx*n,d:-((p[0]+q[0])/2-39)*n}}).filter(k=>k.v>.001).sort((a,b)=>a.d-b.d):[];
+  XZ.forEach((e,i)=>{const k=Z[i];e.setAttribute('d',k?`M${pt(k.p,D)}L${pt(k.q,D)}L${pt(k.q,-D)}L${pt(k.p,-D)}Z`:'');if(k)e.style.setProperty('--l',k.v.toFixed(2))});
+  P[0].setAttribute('d',vl([[50,0],[77,0],[28,72],[1,72]],z));P[1].setAttribute('d',vl([[1,0],[29,0],[77,72],[49,72]],z))}
+function draaiX(){if(rust)return;const id=++xId,t0=performance.now();requestAnimationFrame(function s(t){if(id!==xId)return;const k=Math.min(1,Math.max(0,t-t0)/1700),e=k<.5?4*k**3:1-(2-2*k)**3/2;tekenX(k<1?e*Math.PI*2:0);if(k<1)requestAnimationFrame(s)})}
 function kopVan(i){const[id,s]=H[i],d=$('#'+id);kleurKop(s?'#fff':d.dataset.kop,id==='doos'||id==='kleur'&&d.dataset.op);
   $$('.stip a').forEach((a,k)=>k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));$$('header nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
 function toonDia(id){dias.forEach(d=>{const a=d.id===id;d.classList.toggle('aan',a);d.inert=!a;if(!a)d.classList.remove('in')});const d=$('#'+id);meet(d);d.scrollTop=0;W.stop();return d}

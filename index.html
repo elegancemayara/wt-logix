@@ -9,12 +9,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Printers, toner en IT-supplies voor bedrijven. WTLogix koopt in, pakt in en levert wereldwijd.">
-<link rel="preload" as="image" href="f/hero.webp?v=2612282355">
+<link rel="preload" as="image" href="f/hero.webp?v=2612290002">
 <style>
-@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Barlow;src:url(fonts/barlow400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Barlow;src:url(fonts/barlow500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:Barlow;src:url(fonts/barlow600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:Montserrat;src:url(fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--navy:#052941;--rood:#e31e26;--licht:#f5f6f4;--lucht:#a9dcf3;--ijs:#d6e9f3;--geel:#ffcf24}
 *{box-sizing:border-box;min-width:0}
@@ -118,9 +116,9 @@ input,select,textarea{border:0;border-bottom:1px solid currentColor;border-radiu
 #zin{max-width:1100px;width:100%;margin:18px auto 0;font-size:17px;min-height:2.8em;line-height:1.4}
 
 #merken{--bg:var(--lucht);--ik:var(--navy)}
-.rek{position:absolute;container-type:inline-size;background:url(f/rek_d.webp?v=2612282355) 0 0/100% 100%;aspect-ratio:2}
+.rek{position:absolute;container-type:inline-size;background:url(f/rek_d.webp?v=2612290002) 0 0/100% 100%;aspect-ratio:2}
 .rek button{position:absolute;transform-origin:var(--bx) 60%;border:0;padding:0;background:none;color:var(--navy);font-size:1.62cqw;line-height:1.05;font-weight:620;font-stretch:104%;letter-spacing:-.02em;cursor:pointer;display:grid;place-items:center;transition:transform .55s cubic-bezier(.2,1.3,.35,1),filter .4s;touch-action:manipulation}
-.rek button::before{content:"";position:absolute;inset:0;background:url(f/rek_d.webp?v=2612282355) var(--bx) var(--by)/var(--bw) var(--bh);border-radius:3px;opacity:0;box-shadow:0 1.2cqw 2.4cqw rgb(3 28 46/.42);transition:opacity .25s}
+.rek button::before{content:"";position:absolute;inset:0;background:url(f/rek_d.webp?v=2612290002) var(--bx) var(--by)/var(--bw) var(--bh);border-radius:3px;opacity:0;box-shadow:0 1.2cqw 2.4cqw rgb(3 28 46/.42);transition:opacity .25s}
 .rek span{position:relative;padding:12% 5% 0;text-align:center;text-wrap:balance}
 @media(hover:hover){.rek button:hover{transform:scale(1.13);z-index:2}.rek button:hover::before{opacity:1}}
 .rek button.uit{transform:scale(1.42)!important;z-index:3}.rek button.uit::before{opacity:1}
@@ -195,7 +193,7 @@ body{font-size:17.5px}header{height:68px;gap:14px}.ham{margin:0 -8px 0 -11px}#me
 .lijst,.stap{gap:clamp(16px,3.2dvh,34px)}.lijst p,.stap p,.drie p{max-width:44ch}.lijst h3,.stap h3,.drie h3{margin-bottom:4px}
 .best{grid-template-columns:1fr 1fr;gap:12px}.best .kn{grid-column:1/3}.best input,.best select{font-size:18px;height:44px}#zin{margin-top:12px;font-size:17px;line-height:1.4}
 .rij{margin-block:clamp(14px,3dvh,34px) clamp(12px,2.4dvh,26px)}
-.rek{aspect-ratio:1200/1360}.rek,.rek button::before{background-image:url(f/rek_m.webp?v=2612282355)}.rek button{font-size:4.1cqw}.rek button.lang{font-size:3.4cqw}.rek button.lang span{padding-top:9%}
+.rek{aspect-ratio:1200/1360}.rek,.rek button::before{background-image:url(f/rek_m.webp?v=2612290002)}.rek button{font-size:4.1cqw}.rek button.lang{font-size:3.4cqw}.rek button.lang span{padding-top:9%}
 summary{padding:15px 18px;font-size:18px}details p{padding:0 18px 17px}details{border-radius:18px;margin-bottom:8px}
 .groot{font-size:17.4vw;top:98px}#bol .groot{font-size:14.9vw}
 #doos .film{width:118vw;bottom:19dvh}#bol .film{width:min(150vw,82dvh);bottom:17dvh}
@@ -213,32 +211,30 @@ summary{padding:15px 18px;font-size:18px}details p{padding:0 18px 17px}details{b
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .logo svg{overflow:visible}.logo svg path:not(:nth-last-child(-n+2)){fill:color-mix(in srgb,#6d0710,#ff4a50 calc(var(--l,0)*70%))}header.op .logo svg path:not(:nth-last-child(-n+2)){fill:color-mix(in srgb,#f0a3a7,#fff calc(var(--l,0)*45%))}
 
-/* titels: posterletters over de volle breedte, tekst in Barlow */
-body{font-family:Barlow,"Helvetica Neue",Arial,sans-serif;font-stretch:100%}
-h1,h2,h3,.kn,#menu li a,.stap li::before,#contact .tel{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;font-stretch:100%}
-h1,h2,#menu li a{text-transform:uppercase;letter-spacing:-.004em}
-h1,h2{line-height:1.04;font-kerning:none}
-h2{font-size:clamp(38px,min(4.2vw,10dvh),96px)}
-h3{font-size:clamp(23px,2.1vw,34px);letter-spacing:.006em;line-height:1.16}
-.kn{letter-spacing:.022em;font-size:18px}header .kn{font-size:16.5px}
-p.t,.lijst p,.stap p,.drie p{font-size:clamp(19.5px,1.55vw,25px);line-height:1.38}
-#menu li a{letter-spacing:.002em;line-height:1.22}
-.stap li::before{letter-spacing:0;line-height:.98}
-#top h1{font-size:min(10.1vw,23dvh);line-height:1;letter-spacing:-.01em}
-.groot{font-size:min(15.5vw,25dvh);line-height:1;letter-spacing:-.008em}
-em{font-style:normal;color:var(--acc,var(--rood))}#contact{--acc:var(--geel)}#kleur em{color:inherit}
-#contact dl{grid-template-columns:auto auto;gap:18px clamp(28px,3.4vw,58px)}#contact .bel{grid-column:1/-1}#contact .tel{font-size:clamp(38px,4.3vw,82px);line-height:1.08;white-space:nowrap;text-decoration:none;display:block;width:max-content;transition:color .3s}#contact .tel:hover{color:var(--geel)}
-#contact dt{font-size:17px;opacity:.86}#contact dd{font-weight:600}#contact .bel dd+dd{font-size:clamp(18.5px,1.45vw,23px);margin-top:3px}
+/* titels: ronde dikke letters, een woord per titel in de kleuren van de inktlinten; tekst in Figtree */
+body{font-family:Figtree,"Helvetica Neue",Arial,sans-serif;font-stretch:100%}
+h1,h2,h3,#menu li a,.stap li::before,#contact .tel{font-family:Bricolage,"Arial Black",Arial,sans-serif;font-weight:800;font-stretch:100%}
+h1,h2{line-height:1;letter-spacing:-.034em;font-kerning:none}
+h2{font-size:clamp(34px,min(4.2vw,9.6dvh),96px)}
+h3{font-size:clamp(22px,1.95vw,32px);font-weight:750;letter-spacing:-.028em;line-height:1.14}
+.kn{font-weight:700;letter-spacing:-.012em}
+p.t,.lijst p,.stap p,.drie p{font-size:clamp(18.5px,1.45vw,24px);line-height:1.44}
+#menu li a{font-weight:750;letter-spacing:-.04em}
+.stap li::before{letter-spacing:-.06em}
+#top h1{font-size:min(8.6vw,19dvh);line-height:1;letter-spacing:-.045em}
+.groot{font-size:min(12.6vw,22dvh);line-height:1;letter-spacing:-.045em}
+em{font-style:normal}em .lt{background-image:linear-gradient(97deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}#kleur[data-kl] em .lt{background-image:none;color:inherit}
+#contact dl{grid-template-columns:auto auto;gap:18px clamp(28px,3.4vw,58px)}#contact .bel{grid-column:1/-1}#contact .tel{font-size:clamp(34px,3.6vw,70px);line-height:1.08;letter-spacing:-.034em;white-space:nowrap;text-decoration:none;display:block;width:max-content;transition:color .3s}#contact .tel:hover{color:var(--geel)}
+#contact dt{font-size:16.5px;opacity:.86}#contact dd{font-weight:600}#contact .bel dd+dd{font-size:clamp(17.5px,1.4vw,22px);margin-top:4px}
 .weg{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#top h1 .wd.wd,#top h1 .lt.lt{display:inline-block;margin:0;font-size:inherit}
+.js h1 .lt,.js h2 .lt{display:inline-block;padding:.12em .07em .24em;margin:-.12em -.07em -.24em;transform:translateY(118%);opacity:0}.js h1 .wd,.js h2 .wd{display:inline-block;white-space:nowrap;clip-path:inset(-.2em -.1em -.24em)}
+#top h1 .wd.wd{display:inline-block;margin:0;font-size:inherit}#top h1 .lt.lt{display:inline-block;margin:-.12em -.07em -.24em;font-size:inherit}
 .js .dia h2.op{opacity:1;transform:none}
-.js h1 .lt,.js h2 .lt{display:inline-block;transform:translateY(118%);opacity:0}.js h1 .wd,.js h2 .wd{display:inline-block;white-space:nowrap;clip-path:inset(-.3em -.06em -.01em)}
-.js .dia.in .lt{transform:none;opacity:1;animation:letter .95s calc(var(--i)*26ms + .1s) cubic-bezier(.16,1.12,.3,1) backwards,kleurin 1.15s calc(var(--i)*26ms + .1s) linear backwards}
-@keyframes letter{from{transform:translateY(118%) rotate(7deg);opacity:1}}
-@keyframes kleurin{0%,46%{color:var(--v)}}
-@media(max-width:820px){h2{font-size:min(9.3vw,60px);letter-spacing:-.004em}h3{font-size:21.5px}#top h1{font-size:18.6vw;line-height:1.02;top:78px}#top h1>span:nth-child(2){font-size:1.23em}.groot,#bol .groot{font-size:22.2vw;top:86px}#menu li a{font-size:clamp(27px,5.1dvh,40px)}
-p.t,.lijst p,.stap p,.drie p,details p{font-size:18.5px;line-height:1.36}#contact .kn{font-size:18px}#contact .tel{font-size:min(9.7vw,46px)}#contact dl{gap:12px 26px}#contact dt{font-size:16px}#contact dd{font-size:18px}#contact .bel dd+dd{font-size:18px;margin-top:0}}
-@media(max-width:820px) and (max-height:680px){p.t,.lijst p,.stap p,.drie p,details p{font-size:17px;line-height:1.32}h3{font-size:19px}#top h1{top:70px}.groot{top:70px}}
+.js .dia.in .lt{transform:none;opacity:1;animation:letter .95s calc(var(--i)*24ms + .1s) cubic-bezier(.16,1.1,.3,1) backwards}
+@keyframes letter{from{transform:translateY(118%) rotate(6deg);opacity:1}}
+@media(max-width:820px){h2{font-size:min(8.9vw,58px);letter-spacing:-.034em}h3{font-size:21px}#top h1{font-size:14.6vw;line-height:1;top:80px}#top h1>span:nth-child(2){font-size:1.2em}.groot,#bol .groot{font-size:19vw;top:90px}
+p.t,.lijst p,.stap p,.drie p,details p{font-size:17.5px;line-height:1.4}#contact .tel{font-size:min(9vw,44px)}#contact dl{gap:12px 24px}#contact dt{font-size:15.5px}#contact dd{font-size:17px}#contact .bel dd+dd{font-size:17px;margin-top:1px}}
+@media(max-width:820px) and (max-height:680px){p.t,.lijst p,.stap p,.drie p,details p{font-size:16.5px;line-height:1.34}h3{font-size:19px}#top h1{top:72px}.groot,#bol .groot{top:74px}}
 @media(prefers-reduced-motion:reduce){.js h1 .lt,.js h2 .lt{transform:none;opacity:1}}
 </style>
 </head>
@@ -250,21 +246,21 @@ p.t,.lijst p,.stap p,.drie p,details p{font-size:18.5px;line-height:1.36}#contac
 </header>
 <div id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert><div class="g">
 <ul><li style="--n:0"><a href="#top" data-h="0">Home</a></li><li style="--n:1"><a href="#top" data-h="1">Onderdelen</a></li><li style="--n:2"><a href="#kleur">Toner kiezen</a></li><li style="--n:3"><a href="#merken">Merken</a></li><li style="--n:4"><a href="#over">Over ons</a></li><li style="--n:5"><a href="#service">Service</a></li><li style="--n:6"><a href="#laden">Levering</a></li><li style="--n:7"><a href="#zo">Zo werkt het</a></li><li style="--n:8"><a href="#faq">Veelgestelde vragen</a></li><li style="--n:9"><a href="#offerte">Offerte aanvragen</a></li><li style="--n:10"><a href="#contact">Contact</a></li></ul>
-<div class="mb"><img src="f/menu.webp?v=2612282355" alt=""><p><a class="kn wa" href="https://wa.me/31647461212" aria-label="WhatsApp ons" title="WhatsApp ons"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></p></div></div></div>
+<div class="mb"><img src="f/menu.webp?v=2612290002" alt=""><p><a class="kn wa" href="https://wa.me/31647461212" aria-label="WhatsApp ons" title="WhatsApp ons"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></p></div></div></div>
 <canvas class="inkt" id="golf"></canvas>
 <main>
 <section class="dia" id="top" data-kop="#052941" aria-label="World Trade Logistics">
-<h1><span>World Trade</span><span>Logistics</span></h1>
+<h1><span>World Trade</span><span><em>Logistics</em></span></h1>
 <canvas class="inkt"></canvas>
-<div class="kop2 g"><h2>Elk onderdeel <em>klopt.</em></h2><p class="t" id="uitleg" aria-live="polite">De juiste drum, de juiste chip, de juiste toner. Tik op een onderdeel en zie wat het doet.</p></div>
+<div class="kop2 g"><h2>Elk <em>onderdeel</em> klopt.</h2><p class="t" id="uitleg" aria-live="polite">De juiste drum, de juiste chip, de juiste toner. Tik op een onderdeel en zie wat het doet.</p></div>
 <div class="gloed"></div>
-<div class="film" data-film="explode"><canvas style="opacity:0"></canvas><div class="deel" data-film="kap"><canvas></canvas></div><div class="deel" data-film="toner"><canvas></canvas></div><div class="deel" data-film="drum"><canvas></canvas></div><div class="deel" data-film="chip"><canvas></canvas></div><img class="held" src="f/hero.webp?v=2612282355" alt="Tonercartridge met linten van cyaan, magenta, gele en zwarte inkt eromheen"><div class="deel" data-film="whirl"><canvas></canvas></div></div>
+<div class="film" data-film="explode"><canvas style="opacity:0"></canvas><div class="deel" data-film="kap"><canvas></canvas></div><div class="deel" data-film="toner"><canvas></canvas></div><div class="deel" data-film="drum"><canvas></canvas></div><div class="deel" data-film="chip"><canvas></canvas></div><img class="held" src="f/hero.webp?v=2612290002" alt="Tonercartridge met linten van cyaan, magenta, gele en zwarte inkt eromheen"><div class="deel" data-film="whirl"><canvas></canvas></div></div>
 <button class="pl" data-d="kap" data-p=".5,.2" data-m=".52,.3">Beschermkap</button><button class="pl o" data-d="toner" data-p=".285,.635" data-m=".45,.54">Toner</button><button class="pl o" data-d="drum" data-p=".62,.9" data-m=".58,.8">Drum</button><button class="pl" data-d="chip" data-p=".19,.5" data-m=".2,.6">Chip</button>
 <div class="start g"><p class="t">Printers, toner en <span class="nw">IT-supplies</span> voor bedrijven, wereldwijd geleverd.</p><div class="rijtje"><a class="kn" href="#kleur">Toner bestellen</a><a class="kn wa" href="https://wa.me/31647461212" aria-label="WhatsApp ons" title="WhatsApp ons"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></div></div>
 </section>
 
 <section class="dia" id="kleur" data-kop="#052941" aria-label="Toner kiezen"><canvas class="inkt" style="position:fixed"></canvas><div class="vol g">
-<h2 class="op">Welke kleur is <em>op?</em></h2>
+<h2 class="op">Welke <em>kleur</em> is op?</h2>
 <div class="rij op" id="rij" style="--d:1"></div>
 <form class="best op" id="best" style="--d:2">
 <label>Merk printer<select id="merk"><option value="">Kies een merk</option></select></label>
@@ -290,19 +286,19 @@ p.t,.lijst p,.stap p,.drie p,details p{font-size:18.5px;line-height:1.36}#contac
 </div></section>
 
 <section class="dia" id="doos" data-kop="#fff" aria-label="Ingepakt">
-<h2 class="groot op">Ingepakt.</h2><div class="film op" data-film="box" style="--d:1"><canvas role="img" aria-label="Een cartridge zakt in een verzenddoos die dichtgaat"></canvas></div>
+<h2 class="groot op">Ingepakt<em>.</em></h2><div class="film op" data-film="box" style="--d:1"><canvas role="img" aria-label="Een cartridge zakt in een verzenddoos die dichtgaat"></canvas></div>
 <div class="zij g op" style="--d:3"><p class="t">Veel merken en producten liggen op voorraad, klaar om te versturen.</p><a class="kn" href="#kleur">Stel je bestelling samen</a></div></section>
 
 <section class="dia" id="laden" data-kop="#052941" aria-label="Ingeladen">
-<h2 class="groot op">Ingeladen.</h2><div class="film op" data-film="vertrek" style="--d:1"><canvas role="img" aria-label="Een heftruck zet een pallet met dozen in een vrachtwagen van WTLogix, de deuren gaan dicht en de vrachtwagen rijdt het beeld uit"></canvas></div>
+<h2 class="groot op">Ingeladen<em>.</em></h2><div class="film op" data-film="vertrek" style="--d:1"><canvas role="img" aria-label="Een heftruck zet een pallet met dozen in een vrachtwagen van WTLogix, de deuren gaan dicht en de vrachtwagen rijdt het beeld uit"></canvas></div>
 <div class="zij g op" style="--d:3"><p class="t">Laat weten waar het heen moet. Wij regelen het vervoer.</p></div></section>
 
 <section class="dia" id="bol" data-kop="#052941" aria-label="Onderweg">
-<h2 class="groot op">Onderweg.</h2><div class="film op" id="wereld" style="--d:1"><img class="stil" src="f/bol.webp?v=2612282355" alt="Een draaiende wereldbol met vrachtwagens van WTLogix die vanuit Nederland over de routes rijden"><canvas></canvas><img class="dA" src="f/doosA.webp?v=2612282355" alt=""><img class="dB" src="f/doosB.webp?v=2612282355" alt=""></div>
+<h2 class="groot op">Onderweg<em>.</em></h2><div class="film op" id="wereld" style="--d:1"><img class="stil" src="f/bol.webp?v=2612290002" alt="Een draaiende wereldbol met vrachtwagens van WTLogix die vanuit Nederland over de routes rijden"><canvas></canvas><img class="dA" src="f/doosA.webp?v=2612290002" alt=""><img class="dB" src="f/doosB.webp?v=2612290002" alt=""></div>
 <div class="zij r g op" style="--d:3"><p class="t">Van leverancier tot jouw bedrijf regelen wij elke stap. Voor veel bestellingen krijg je een trackingcode in je mail.</p></div></section>
 
 <section class="dia" id="zo" data-kop="#052941" aria-label="Zo werkt het"><div class="film op zweef" data-film="mail" style="--d:1"><canvas role="img" aria-label="Een envelop gaat open en er schuift een offerte uit"></canvas></div><div class="vol g"><div class="twee">
-<h2 class="op"><em>Eén</em> bericht is genoeg.</h2>
+<h2 class="op">Eén <em>bericht</em> is genoeg.</h2>
 <ol class="stap"><li class="op" style="--d:1"><h3>Jij vertelt wat je nodig hebt</h3><p>Vraag een offerte aan met je printermodel en de aantallen.</p></li><li class="op" style="--d:2"><h3>Wij sturen een offerte</h3><p>Akkoord? Bevestig hem schriftelijk, dan gaan we leveren.</p></li><li class="op" style="--d:3"><h3>Je bestelling vertrekt</h3><p>Is er een trackingcode, dan krijg je die in je mail.</p></li></ol>
 </div></div></section>
 
@@ -341,10 +337,12 @@ const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelecto
 const kl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),st=(a,b,x)=>{const k=kl((x-a)/(b-a));return k*k*(3-2*k)};
 const rust=matchMedia('(prefers-reduced-motion:reduce)').matches,wacht=ms=>new Promise(r=>setTimeout(r,ms));
 document.documentElement.classList.add('js');
-/* titels letter voor letter: ze komen omhoog in een inktkleur en worden dan de kleur van het scherm */
-$$('h1,h2').forEach(h=>{const v=['#0aa4e0','#e2007a','#ffc400',h.closest('#doos,#contact')?'#fff':'#e31e26'];let i=0;h.setAttribute('aria-label',h.textContent.replace('TradeLog','Trade Log'));
+/* titels letter voor letter omhoog; het woord in <em> loopt door de kleuren van de inktlinten */
+$$('h1,h2').forEach(h=>{let i=0;const S={contact:['#ffcf24','#ff9fc4','#8fdcff'],doos:['#ffcf24','#ffcf24'],laden:['#d20b6a','#d20b6a'],bol:['#e31e26','#e31e26'],faq:['#0078b4','#c4005f','#d92c1c']}[h.closest('.dia').id]||['#0084c4','#d20b6a','#eda200'],
+  mix=u=>{const j=Math.min(S.length-2,Math.floor(u*(S.length-1))),f=u*(S.length-1)-j,x=k=>[1,3,5].map(q=>parseInt(S[k].slice(q,q+2),16)),a=x(j),b=x(j+1);return`rgb(${a.map((v,q)=>Math.round(v+(b[q]-v)*f))})`};
+  h.setAttribute('aria-label',h.textContent.replace('TradeLog','Trade Log'));
   const w=document.createTreeWalker(h,4),t=[];while(w.nextNode())t.push(w.currentNode);
-  for(const n of t){const f=document.createDocumentFragment();for(const s of n.data.split(/( +)/)){if(!s)continue;if(!s.trim()){f.append(' ');continue}const o=document.createElement('span');o.className='wd';o.setAttribute('aria-hidden','true');for(const c of s){const l=document.createElement('span');l.className='lt';l.textContent=c;l.style.setProperty('--i',i);l.style.setProperty('--v',v[i++%4]);o.append(l)}f.append(o)}n.replaceWith(f)}});
+  for(const n of t){const f=document.createDocumentFragment();for(const s of n.data.split(/( +)/)){if(!s)continue;if(!s.trim()){f.append(' ');continue}const o=document.createElement('span');o.className='wd';o.setAttribute('aria-hidden','true');[...s].forEach((c,k)=>{const l=document.createElement('span');l.className='lt';l.textContent=c;l.style.setProperty('--i',i++);l.style.setProperty('--a',mix(k/s.length));l.style.setProperty('--b',mix((k+1)/s.length));o.append(l)});f.append(o)}n.replaceWith(f)}});
 const smal=()=>innerWidth<=820,WA='https://wa.me/31647461212';
 
 /* klok: roept f(0..1) elke frame aan tot de duur om is */
@@ -463,7 +461,7 @@ async function menuZet(open,focus=true){if(open===mo||open&&bezig)return;mo=open
   else{menu.classList.remove('op');kopVan(nu);if(focus)ham.focus({preventScroll:true})}}
 ham.onclick=()=>menuZet(!mo);menu.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))menuZet(false,false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&mo)menuZet(false)});
 /* staat er een nieuwere versie online, dan ververst een open pagina zichzelf */
-const VERSIE='2612282355';async function nieuw(){if(VERSIE==='proef'||document.hidden||$$('input').some(i=>i.value))return;try{const v=(await(await fetch('versie.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^\d+$/.test(v)&&v!==VERSIE&&!location.search.includes(v))location.replace(location.pathname+'?v='+v+location.hash)}catch{}}
+const VERSIE='2612290002';async function nieuw(){if(VERSIE==='proef'||document.hidden||$$('input').some(i=>i.value))return;try{const v=(await(await fetch('versie.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^\d+$/.test(v)&&v!==VERSIE&&!location.search.includes(v))location.replace(location.pathname+'?v='+v+location.hash)}catch{}}
 document.addEventListener('visibilitychange',nieuw);addEventListener('pageshow',nieuw);setInterval(nieuw,3e5);
 function draaiX(){if(rust)return;const id=++xId,t0=performance.now();requestAnimationFrame(function s(t){if(id!==xId)return;const k=Math.min(1,Math.max(0,t-t0)/1300),e=k-Math.sin(k*2*Math.PI)/(2*Math.PI);tekenX(k<1?e*Math.PI:0);if(k<1)requestAnimationFrame(s)})}
 const DIEP='#d6e9f3'; /* kleur van de onderdelen-scene */
